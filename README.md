@@ -1,30 +1,34 @@
-# BFHL API — Acropolis Campus Hiring (May 2026)
+# 🏥 BFHL API — Bajaj Finserv Health
 
-REST API built with **Spring Boot 3 + Java 17** for the Bajaj Finserv Health campus hiring challenge.
+> Built for the **Acropolis Campus Hiring Challenge (May 2026)**
 
-| Field | Value |
-|-------|-------|
-| **Full Name** | Yuvraj Pandiya |
-| **User ID** | `yuvraj_pandiya_05022005` |
-| **Email** | yuvrajpandiya231280@acropolis.in |
-| **Roll Number** | 0827AL231155 |
+Hey! This is my REST API submission for the BFHL hiring round. It takes in an array of mixed data (numbers, letters, special characters) and classifies everything neatly — odd numbers, even numbers, alphabets, special chars, their sum, and a fun concatenation string.
 
 ---
 
-## API Endpoint
+## 👤 About Me
 
-**POST** `/bfhl`
+| | |
+|---|---|
+| **Name** | Yuvraj Pandiya |
+| **User ID** | `yuvraj_pandiya_05022005` |
+| **Email** | yuvrajpandiya231280@acropolis.in |
+| **Roll No.** | 0827AL231155 |
 
-### Request
+---
 
+## 🚀 The API
+
+**`POST /bfhl`** — Send an array, get it classified.
+
+### Sample Request
 ```json
 {
   "data": ["a", "1", "334", "4", "R", "$"]
 }
 ```
 
-### Response
-
+### Sample Response
 ```json
 {
   "is_success": true,
@@ -40,9 +44,35 @@ REST API built with **Spring Boot 3 + Java 17** for the Bajaj Finserv Health cam
 }
 ```
 
+**`GET /health`** — Quick health check to see if the API is alive.
+
 ---
 
-## Build & Run
+## 🧠 What It Does
+
+Given an input array of strings, the API:
+
+1. **Separates numbers** into odd and even (returned as strings)
+2. **Picks out alphabets** and uppercases them
+3. **Catches special characters** — anything that isn't purely a number or alphabet
+4. **Sums up** all the numeric values
+5. **Builds a concat string** — this one's the trickiest:
+   - Collects every individual letter from alphabet strings (e.g., `"ABCD"` → `A, B, C, D`)
+   - Reverses the whole list
+   - Applies alternating caps (upper, lower, upper, lower…)
+
+---
+
+## 🛠️ Tech Stack
+
+- **Java 17** + **Spring Boot 3**
+- **Lombok** (less boilerplate)
+- **JUnit 5** + **MockMvc** (5 test cases)
+- **Docker** (multi-stage build)
+
+---
+
+## 💻 Run It Locally
 
 ### Prerequisites
 - Java 17+
@@ -53,64 +83,59 @@ REST API built with **Spring Boot 3 + Java 17** for the Bajaj Finserv Health cam
 mvn clean package -DskipTests
 ```
 
-### Run Locally
+### Start the server
 ```bash
-java -jar target/*.jar
+java -jar target/bfhl-api-1.0.0.jar
 ```
 
-The server starts on **http://localhost:8080**.
+Server starts at **http://localhost:8080**
 
-### Test with curl
+### Try it out
 ```bash
-curl -X POST http://localhost:8080/bfhl \
-  -H "Content-Type: application/json" \
-  -d '{"data":["a","1","334","4","R","$"]}'
+curl -X POST http://localhost:8080/bfhl -H "Content-Type: application/json" -d '{"data":["a","1","334","4","R","$"]}'
 ```
 
-### Run Tests
+### Run tests
 ```bash
 mvn test
 ```
 
 ---
 
-## Deploy on Render
+## 🐳 Docker
 
-1. Push this repo to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com).
-3. Connect your GitHub repository.
-4. Set the following:
-   - **Build Command:** `mvn clean package -DskipTests`
-   - **Start Command:** `java -jar target/*.jar`
-   - **Environment:** Java 17
-5. Deploy. Your API will be live at `https://<your-app>.onrender.com/bfhl`.
+```bash
+docker build -t bfhl-api .
+docker run -p 8080:8080 bfhl-api
+```
+
+The Dockerfile uses a **multi-stage build** — Maven builds the JAR in stage 1, and stage 2 just runs it. Clean and lightweight.
 
 ---
 
-## Project Structure
+## ☁️ Deploy on Render
+
+1. Push this repo to GitHub
+2. Go to [render.com](https://render.com) → **New Web Service**
+3. Connect the GitHub repo
+4. Render auto-detects the `Dockerfile` — no extra config needed!
+5. Hit **Deploy** and you're live 🎉
+
+---
+
+## 📁 Project Structure
 
 ```
 src/main/java/com/bfhl/
-├── BfhlApplication.java              # Spring Boot entry point
-├── controller/BfhlController.java    # POST /bfhl endpoint
-├── dto/BfhlRequest.java              # Request DTO
-├── dto/BfhlResponse.java             # Response DTO with @JsonProperty
-├── exception/GlobalExceptionHandler  # @RestControllerAdvice error handler
-├── service/BfhlService.java          # Service interface
-└── service/impl/BfhlServiceImpl.java # Core processing logic
+├── BfhlApplication.java              # Entry point
+├── controller/BfhlController.java    # POST /bfhl + GET /health
+├── dto/BfhlRequest.java              # Request body
+├── dto/BfhlResponse.java             # Response with @JsonProperty
+├── exception/GlobalExceptionHandler  # Handles errors gracefully
+├── service/BfhlService.java          # Interface
+└── service/impl/BfhlServiceImpl.java # All the processing logic
 ```
 
 ---
 
-## Docker
-
-```bash
-# Build the JAR first
-mvn clean package -DskipTests
-
-# Build Docker image
-docker build -t bfhl-api .
-
-# Run container
-docker run -p 8080:8080 bfhl-api
-```
+Made with ☕ by Yuvraj Pandiya
