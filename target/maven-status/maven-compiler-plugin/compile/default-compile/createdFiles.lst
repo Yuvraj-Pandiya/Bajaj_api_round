@@ -1,8 +1,0 @@
-com\bfhl\dto\BfhlRequest.class
-com\bfhl\exception\GlobalExceptionHandler.class
-com\bfhl\dto\BfhlResponse.class
-com\bfhl\dto\BfhlResponse$BfhlResponseBuilder.class
-com\bfhl\service\impl\BfhlServiceImpl.class
-com\bfhl\service\BfhlService.class
-com\bfhl\BfhlApplication.class
-com\bfhl\controller\BfhlController.class
